@@ -1,0 +1,9 @@
+services:
+  collector:
+    build: .
+    restart: unless-stopped
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      - mysql
+      - mosquitto
